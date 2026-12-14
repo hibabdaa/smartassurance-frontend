@@ -28,7 +28,10 @@ jobs:
       - name: 4. Vérifier que le projet compile
         run: npm run build
 
-      - name: 5. Analyser avec Sonar
+      - name: 5. Lancer les tests unitaires
+        run: npm test
+
+      - name: 6. Analyser avec Sonar
         uses: SonarSource/sonarqube-scan-action@v4
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
