@@ -70,6 +70,7 @@ function App() {
                                 <>
                                     <Link to="/admin/dashboard" style={{ textDecoration: 'none', color: 'var(--text-main)', fontWeight: 500 }}>Espace Admin</Link>
                                     <Link to="/admin/utilisateurs" style={{ textDecoration: 'none', color: 'var(--text-main)', fontWeight: 500 }}>Utilisateurs</Link>
+                                    <Link to="/factures" style={{ textDecoration: 'none', color: 'var(--text-main)', fontWeight: 500 }}>Factures</Link>
                                 </>
                             )}
 
@@ -77,6 +78,7 @@ function App() {
                                 <>
                                     <Link to="/gestionnaire/dashboard" style={{ textDecoration: 'none', color: 'var(--text-main)', fontWeight: 500 }}>Espace Gestion</Link>
                                     <Link to="/demandes" style={{ textDecoration: 'none', color: 'var(--text-main)', fontWeight: 500 }}>Demandes</Link>
+                                    <Link to="/factures" style={{ textDecoration: 'none', color: 'var(--text-main)', fontWeight: 500 }}>Factures</Link>
                                 </>
                             )}
 
