@@ -10,6 +10,7 @@ import GestionnaireDashboard from './pages/GestionnaireDashboard';
 import Demandes from './pages/Demandes';
 import NouvelleDemande from './pages/NouvelleDemande';
 import DemandeDetails from './pages/DemandeDetails';
+import Factures from './pages/Factures';
 
 import ClientDashboard from './pages/ClientDashboard';
 import ClientNouvelleDemande from './pages/ClientNouvelleDemande';
@@ -133,6 +134,12 @@ function App() {
                     <Route path="/demandes/:id" element={
                         <ProtectedRoute allowedRoles={['GESTIONNAIRE', 'ADMIN']}>
                             <DemandeDetails />
+                        </ProtectedRoute>
+                    } />
+
+                    <Route path="/factures" element={
+                        <ProtectedRoute allowedRoles={['GESTIONNAIRE', 'ADMIN']}>
+                            <Factures />
                         </ProtectedRoute>
                     } />
 
