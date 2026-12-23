@@ -10,6 +10,8 @@ Interface web de gestion des demandes de remboursement avec détection de fraude
 - CSS / Glassmorphism
 - Déploiement sur Vercel
 
+// a)
+
 ## Lancement local
 1. Cloner le dépôt
 2. Installer les dépendances : npm install
