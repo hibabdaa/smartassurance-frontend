@@ -79,7 +79,7 @@ const AdminUtilisateurs = () => {
                 if (formData.role === 'CLIENT') {
                     dataToSend.nom = formData.nom;
                 }
-                await axios.post('http://localhost:8080/api/auth/register', dataToSend);
+                await axios.post('http://localhost:8080/api/auth/utilisateurs', dataToSend);
                 setToast({ message: "Utilisateur créé avec succès !", type: 'success' });
             }
             setShowForm(false);

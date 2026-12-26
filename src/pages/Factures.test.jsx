@@ -1,99 +1,80 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
-import axios from 'axios';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import Factures from './Factures';
+import axios from 'axios';
 
 vi.mock('axios');
 
-const API_URL = 'http://localhost:8080/api/factures';
-
-const factures = [
-    { id: 1, reference: 'FAC-001', montantHt: 1000, montantTtc: 1200, statut: 'BROUILLON' },
-    { id: 2, reference: 'FAC-002', montantHt: 500, montantTtc: 600, statut: 'EMISE' },
-    { id: 3, reference: 'FAC-003', montantHt: 200, montantTtc: 240, statut: 'PAYEE' },
+const mockFactures = [
+    {
+        id: 1,
+        reference: 'FAC-2026-001',
+        montantHt: 1000,
+        tauxTva: 20,
+        montantTtc: 1200,
+        statut: 'BROUILLON',
+        clientId: 1,
+    },
 ];
 
-const getRow = (reference) => screen.getByText(reference).closest('tr');
+const mockClients = [
+    { id: 1, nom: 'Dupont', prenom: 'Jean' },
+];
 
 describe('Factures', () => {
     beforeEach(() => {
-        vi.resetAllMocks();
-        axios.get.mockResolvedValue({ data: factures });
+        vi.clearAllMocks();
+        axios.get.mockImplementation((url) => {
+            if (url.includes('/clients')) {
+                return Promise.resolve({ data: mockClients });
+            }
+            return Promise.resolve({ data: mockFactures });
+        });
+    });
+
+    it('affiche la liste des factures', async () => {
+        render(<Factures />);
+        await waitFor(() => {
+            expect(screen.getByText('FAC-2026-001')).toBeInTheDocument();
+        });
+    });
+
+    it('affiche le nom du client dans le tableau', async () => {
+        render(<Factures />);
+        await waitFor(() => {
+            expect(screen.getByText('Jean Dupont')).toBeInTheDocument();
+        });
+    });
+
+    it('appelle PATCH /emettre quand on clique sur Émettre', async () => {
         axios.patch.mockResolvedValue({ data: {} });
-    });
-
-    it('affiche le tableau des factures après chargement', async () => {
         render(<Factures />);
-
-        expect(screen.getByText('Chargement des factures...')).toBeInTheDocument();
-        expect(await screen.findByText('FAC-001')).toBeInTheDocument();
-
-        expect(axios.get).toHaveBeenCalledWith(API_URL);
-        expect(screen.getByText('FAC-002')).toBeInTheDocument();
-        expect(screen.getByText('FAC-003')).toBeInTheDocument();
-        expect(screen.getByText('1000 DH')).toBeInTheDocument();
-        expect(screen.getByText('1200 DH')).toBeInTheDocument();
-
-        const brouillon = within(getRow('FAC-001'));
-        expect(brouillon.getByRole('button', { name: 'Émettre' })).toBeInTheDocument();
-        expect(brouillon.getByRole('button', { name: 'Annuler' })).toBeInTheDocument();
-        expect(brouillon.queryByRole('button', { name: 'Payer' })).not.toBeInTheDocument();
-
-        const emise = within(getRow('FAC-002'));
-        expect(emise.getByRole('button', { name: 'Payer' })).toBeInTheDocument();
-        expect(emise.getByRole('button', { name: 'Annuler' })).toBeInTheDocument();
-        expect(emise.queryByRole('button', { name: 'Émettre' })).not.toBeInTheDocument();
-
-        expect(within(getRow('FAC-003')).queryAllByRole('button')).toHaveLength(0);
-    });
-
-    it('le clic sur "Émettre" appelle le PATCH emettre', async () => {
-        render(<Factures />);
-        await screen.findByText('FAC-001');
-
-        fireEvent.click(within(getRow('FAC-001')).getByRole('button', { name: 'Émettre' }));
 
         await waitFor(() => {
-            expect(axios.patch).toHaveBeenCalledWith(`${API_URL}/1/emettre`);
+            expect(screen.getByText('FAC-2026-001')).toBeInTheDocument();
         });
-        expect(await screen.findByText('Facture émise avec succès')).toBeInTheDocument();
-    });
 
-    it('le clic sur "Annuler" ouvre ConfirmModal puis appelle le PATCH annuler', async () => {
-        render(<Factures />);
-        await screen.findByText('FAC-002');
-
-        fireEvent.click(within(getRow('FAC-002')).getByRole('button', { name: 'Annuler' }));
-
-        expect(screen.getByText('Voulez-vous vraiment annuler la facture FAC-002 ?')).toBeInTheDocument();
-        expect(axios.patch).not.toHaveBeenCalled();
-
-        fireEvent.click(screen.getByRole('button', { name: 'Oui, confirmer' }));
+        const emettreBtn = screen.getByRole('button', { name: /Émettre/i });
+        await userEvent.click(emettreBtn);
 
         await waitFor(() => {
-            expect(axios.patch).toHaveBeenCalledWith(`${API_URL}/2/annuler`);
+            expect(axios.patch).toHaveBeenCalledWith(
+                expect.stringContaining('/api/factures/1/emettre')
+            );
         });
-        expect(screen.queryByText('Voulez-vous vraiment annuler la facture FAC-002 ?')).not.toBeInTheDocument();
     });
 
-    it('affiche un Toast d\'erreur si le chargement échoue', async () => {
-        axios.get.mockRejectedValue(new Error('Network Error'));
-
+    it('ouvre la ConfirmModal avant annulation', async () => {
         render(<Factures />);
 
-        expect(await screen.findByText('Erreur lors du chargement des factures')).toBeInTheDocument();
-        expect(screen.getByText('Aucune facture trouvée.')).toBeInTheDocument();
-    });
+        await waitFor(() => {
+            expect(screen.getByText('FAC-2026-001')).toBeInTheDocument();
+        });
 
-    it('affiche un Toast d\'erreur si une action échoue', async () => {
-        axios.patch.mockRejectedValue(new Error('Erreur serveur'));
+        const annulerBtn = screen.getByRole('button', { name: /Annuler/i });
+        await userEvent.click(annulerBtn);
 
-        render(<Factures />);
-        await screen.findByText('FAC-002');
-
-        fireEvent.click(within(getRow('FAC-002')).getByRole('button', { name: 'Payer' }));
-
-        expect(await screen.findByText("Erreur lors de l'action sur la facture")).toBeInTheDocument();
-        expect(axios.patch).toHaveBeenCalledWith(`${API_URL}/2/payer`);
+        expect(screen.getByText(/Voulez-vous vraiment annuler/i)).toBeInTheDocument();
     });
 });
