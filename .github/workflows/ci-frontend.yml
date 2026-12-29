@@ -19,7 +19,7 @@ jobs:
       - name: 2. Configurer Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: 3. Installer les dépendances
@@ -28,8 +28,8 @@ jobs:
       - name: 4. Vérifier que le projet compile
         run: npm run build
 
-      - name: 5. Lancer les tests unitaires
-        run: npm test
+      - name: 5. Lancer les tests avec couverture
+        run: npm run test:coverage
 
       - name: 6. Analyser avec Sonar
         uses: SonarSource/sonarqube-scan-action@v4
