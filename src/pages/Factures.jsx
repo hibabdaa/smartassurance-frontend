@@ -61,8 +61,8 @@ const Factures = () => {
         }), []);
 
     useEffect(() => {
-        fetchFactures();
-        fetchClients();
+        void fetchFactures();
+        void fetchClients();
     }, [fetchFactures, fetchClients]);
 
     const clientLabel = useCallback((c) => {

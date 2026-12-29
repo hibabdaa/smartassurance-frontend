@@ -37,7 +37,7 @@ const NouvelleDemande = () => {
             const url = `http://localhost:8080/api/demandes?username=${encodeURIComponent(user.username)}`;
             await axios.post(url, {
                 ...formData,
-                clientId: parseInt(formData.clientId)
+                clientId: Number.parseInt(formData.clientId, 10)
             });
 
             setToast({ message: "Demande créée avec succès !", type: 'success' });
@@ -60,8 +60,8 @@ const NouvelleDemande = () => {
 
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
-                        <label className="form-label">Client concerné *</label>
-                        <select name="clientId" value={formData.clientId} onChange={handleChange} required className="form-control">
+                        <label htmlFor="demande-client" className="form-label">Client concerné *</label>
+                        <select id="demande-client" name="clientId" value={formData.clientId} onChange={handleChange} required className="form-control">
                             <option value="">-- Choisir un client --</option>
                             {clients.map(c => (
                                 <option key={c.id} value={c.id}>{c.nom} (ID: {c.id})</option>
@@ -71,8 +71,8 @@ const NouvelleDemande = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                         <div className="form-group">
-                            <label className="form-label">Type *</label>
-                            <select name="type" value={formData.type} onChange={handleChange} className="form-control">
+                            <label htmlFor="demande-type" className="form-label">Type *</label>
+                            <select id="demande-type" name="type" value={formData.type} onChange={handleChange} className="form-control">
                                 <option value="SANTE">Santé</option>
                                 <option value="AUTO">Auto</option>
                                 <option value="HABITATION">Habitation</option>
@@ -80,25 +80,25 @@ const NouvelleDemande = () => {
                             </select>
                         </div>
                         <div className="form-group">
-                            <label className="form-label">Montant (DH) *</label>
-                            <input type="number" name="montant" value={formData.montant} onChange={handleChange} required className="form-control" placeholder="0.00" />
+                            <label htmlFor="demande-montant" className="form-label">Montant (DH) *</label>
+                            <input id="demande-montant" type="number" name="montant" value={formData.montant} onChange={handleChange} required className="form-control" placeholder="0.00" />
                         </div>
                     </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                         <div className="form-group">
-                            <label className="form-label">Date de la demande *</label>
-                            <input type="date" name="dateDemande" value={formData.dateDemande} onChange={handleChange} required className="form-control" />
+                            <label htmlFor="demande-date-demande" className="form-label">Date de la demande *</label>
+                            <input id="demande-date-demande" type="date" name="dateDemande" value={formData.dateDemande} onChange={handleChange} required className="form-control" />
                         </div>
                         <div className="form-group">
-                            <label className="form-label">Date des soins</label>
-                            <input type="date" name="dateSoin" value={formData.dateSoin} onChange={handleChange} className="form-control" />
+                            <label htmlFor="demande-date-soin" className="form-label">Date des soins</label>
+                            <input id="demande-date-soin" type="date" name="dateSoin" value={formData.dateSoin} onChange={handleChange} className="form-control" />
                         </div>
                     </div>
 
                     <div className="form-group">
-                        <label className="form-label">Description / Motif</label>
-                        <textarea name="description" value={formData.description} onChange={handleChange} className="form-control" rows="4" placeholder="Décrivez la raison de la demande..."></textarea>
+                        <label htmlFor="demande-description" className="form-label">Description / Motif</label>
+                        <textarea id="demande-description" name="description" value={formData.description} onChange={handleChange} className="form-control" rows="4" placeholder="Décrivez la raison de la demande..."></textarea>
                     </div>
 
                     <div style={{ display: 'flex', gap: '1rem', marginTop: '2rem' }}>

@@ -24,7 +24,7 @@ const Demandes = () => {
     };
 
     useEffect(() => {
-        fetchDemandes();
+        void fetchDemandes();
     }, []);
 
     const handleActionClick = (id, action) => {
@@ -45,7 +45,7 @@ const Demandes = () => {
         try {
             await axios.put(`http://localhost:8080/api/demandes/${id}/${action}`);
             setToast({ message: `Demande ${action === 'valider' ? 'validée' : 'rejetée'} avec succès`, type: 'success' });
-            fetchDemandes();
+            await fetchDemandes();
         } catch (err) {
             setToast({ message: "Erreur lors de l'action", type: 'error' });
         }

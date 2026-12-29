@@ -31,7 +31,7 @@ function App() {
 
     const handleLogout = () => {
         localStorage.removeItem('user');
-        navigate('/');
+        void navigate('/');
         window.location.reload();
     };
 

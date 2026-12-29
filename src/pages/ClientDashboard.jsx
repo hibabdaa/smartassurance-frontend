@@ -13,7 +13,7 @@ const ClientDashboard = () => {
         if (userStr) {
             setUser(JSON.parse(userStr));
         } else {
-            navigate('/login');
+            void navigate('/login');
         }
     }, [navigate]);
 

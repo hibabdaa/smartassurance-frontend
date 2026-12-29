@@ -14,7 +14,7 @@ const ClientNouvelleDemande = () => {
         if (userStr) {
             setUser(JSON.parse(userStr));
         } else {
-            navigate('/login');
+            void navigate('/login');
         }
     }, [navigate]);
 
@@ -32,7 +32,7 @@ const ClientNouvelleDemande = () => {
         e.preventDefault();
 
         if (!user || !user.username) {
-            navigate('/login');
+            await navigate('/login');
             return;
         }
 
@@ -62,8 +62,8 @@ const ClientNouvelleDemande = () => {
 
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
-                        <label className="form-label">Type de remboursement *</label>
-                        <select name="type" value={formData.type} onChange={handleChange} className="form-control">
+                        <label htmlFor="client-demande-type" className="form-label">Type de remboursement *</label>
+                        <select id="client-demande-type" name="type" value={formData.type} onChange={handleChange} className="form-control">
                             <option value="SANTE">Santé</option>
                             <option value="AUTO">Auto</option>
                             <option value="HABITATION">Habitation</option>
@@ -73,23 +73,23 @@ const ClientNouvelleDemande = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                         <div className="form-group">
-                            <label className="form-label">Montant (DH) *</label>
-                            <input type="number" name="montant" value={formData.montant} onChange={handleChange} required className="form-control" placeholder="0.00" />
+                            <label htmlFor="client-demande-montant" className="form-label">Montant (DH) *</label>
+                            <input id="client-demande-montant" type="number" name="montant" value={formData.montant} onChange={handleChange} required className="form-control" placeholder="0.00" />
                         </div>
                         <div className="form-group">
-                            <label className="form-label">Date des soins</label>
-                            <input type="date" name="dateSoin" value={formData.dateSoin} onChange={handleChange} className="form-control" />
+                            <label htmlFor="client-demande-date-soin" className="form-label">Date des soins</label>
+                            <input id="client-demande-date-soin" type="date" name="dateSoin" value={formData.dateSoin} onChange={handleChange} className="form-control" />
                         </div>
                     </div>
 
                     <div className="form-group">
-                        <label className="form-label">Date de la demande *</label>
-                        <input type="date" name="dateDemande" value={formData.dateDemande} onChange={handleChange} required className="form-control" />
+                        <label htmlFor="client-demande-date-demande" className="form-label">Date de la demande *</label>
+                        <input id="client-demande-date-demande" type="date" name="dateDemande" value={formData.dateDemande} onChange={handleChange} required className="form-control" />
                     </div>
 
                     <div className="form-group">
-                        <label className="form-label">Description / Motif</label>
-                        <textarea name="description" value={formData.description} onChange={handleChange} className="form-control" rows="4" placeholder="Décrivez la raison de votre demande..." />
+                        <label htmlFor="client-demande-description" className="form-label">Description / Motif</label>
+                        <textarea id="client-demande-description" name="description" value={formData.description} onChange={handleChange} className="form-control" rows="4" placeholder="Décrivez la raison de votre demande..." />
                     </div>
 
                     <div style={{ display: 'flex', gap: '1rem', marginTop: '2rem' }}>

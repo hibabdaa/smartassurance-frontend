@@ -94,8 +94,9 @@ const Login = () => {
 
                         <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                             <div>
-                                <label style={{ display: 'block', color: '#cbd5e1', marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: 500 }}>Nom d'utilisateur</label>
+                                <label htmlFor="login-username" style={{ display: 'block', color: '#cbd5e1', marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: 500 }}>Nom d'utilisateur</label>
                                 <input
+                                    id="login-username"
                                     type="text"
                                     value={username}
                                     onChange={(e) => setUsername(e.target.value)}
@@ -116,8 +117,9 @@ const Login = () => {
                             </div>
 
                             <div>
-                                <label style={{ display: 'block', color: '#cbd5e1', marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: 500 }}>Mot de passe</label>
+                                <label htmlFor="login-password" style={{ display: 'block', color: '#cbd5e1', marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: 500 }}>Mot de passe</label>
                                 <input
+                                    id="login-password"
                                     type="password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}

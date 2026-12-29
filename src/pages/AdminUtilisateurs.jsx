@@ -26,7 +26,7 @@ const AdminUtilisateurs = () => {
     };
 
     useEffect(() => {
-        fetchUsers();
+        void fetchUsers();
     }, []);
 
     const handleEdit = (user) => {
@@ -52,7 +52,7 @@ const AdminUtilisateurs = () => {
         try {
             await axios.delete(`http://localhost:8080/api/auth/utilisateurs/${id}`);
             setToast({ message: "Utilisateur désactivé avec succès.", type: 'success' });
-            fetchUsers();
+            await fetchUsers();
         } catch (err) {
             setToast({ message: "Erreur lors de la désactivation.", type: 'error' });
         }
@@ -85,7 +85,7 @@ const AdminUtilisateurs = () => {
             setShowForm(false);
             setEditId(null);
             setFormData({ username: '', password: '', role: 'GESTIONNAIRE', email: '', nom: '' });
-            fetchUsers();
+            await fetchUsers();
         } catch (err) {
             let errorMessage = "Erreur inconnue";
             if (typeof err.response?.data === 'string') errorMessage = err.response.data;
@@ -129,34 +129,34 @@ const AdminUtilisateurs = () => {
                     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                             <div className="form-group">
-                                <label className="form-label">Nom d'utilisateur *</label>
-                                <input type="text" placeholder="ex: gestionnaire2" value={formData.username} required onChange={e => setFormData({...formData, username: e.target.value})} className="form-control" />
+                                <label htmlFor="utilisateur-username" className="form-label">Nom d'utilisateur *</label>
+                                <input id="utilisateur-username" type="text" placeholder="ex: gestionnaire2" value={formData.username} required onChange={e => setFormData({...formData, username: e.target.value})} className="form-control" />
                             </div>
                             <div className="form-group">
-                                <label className="form-label">Mot de passe {editId ? '(laisser vide)' : '*'}</label>
-                                <input type="password" placeholder="••••••••" required={!editId} onChange={e => setFormData({...formData, password: e.target.value})} className="form-control" />
+                                <label htmlFor="utilisateur-password" className="form-label">Mot de passe {editId ? '(laisser vide)' : '*'}</label>
+                                <input id="utilisateur-password" type="password" placeholder="••••••••" required={!editId} onChange={e => setFormData({...formData, password: e.target.value})} className="form-control" />
                             </div>
                         </div>
 
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                             <div className="form-group">
-                                <label className="form-label">Rôle *</label>
-                                <select value={formData.role} onChange={e => setFormData({...formData, role: e.target.value})} className="form-control">
+                                <label htmlFor="utilisateur-role" className="form-label">Rôle *</label>
+                                <select id="utilisateur-role" value={formData.role} onChange={e => setFormData({...formData, role: e.target.value})} className="form-control">
                                     <option value="GESTIONNAIRE">Gestionnaire</option>
                                     <option value="CLIENT">Client</option>
                                     <option value="ADMIN">Admin</option>
                                 </select>
                             </div>
                             <div className="form-group">
-                                <label className="form-label">Email</label>
-                                <input type="email" placeholder="email@exemple.com" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="form-control" />
+                                <label htmlFor="utilisateur-email" className="form-label">Email</label>
+                                <input id="utilisateur-email" type="email" placeholder="email@exemple.com" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="form-control" />
                             </div>
                         </div>
 
                         {formData.role === 'CLIENT' && !editId && (
                             <div className="form-group">
-                                <label className="form-label">Nom complet / Raison sociale *</label>
-                                <input type="text" placeholder="ex: SARL Tech" required onChange={e => setFormData({...formData, nom: e.target.value})} className="form-control" />
+                                <label htmlFor="utilisateur-nom" className="form-label">Nom complet / Raison sociale *</label>
+                                <input id="utilisateur-nom" type="text" placeholder="ex: SARL Tech" required onChange={e => setFormData({...formData, nom: e.target.value})} className="form-control" />
                             </div>
                         )}
 

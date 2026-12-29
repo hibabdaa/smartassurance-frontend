@@ -13,7 +13,7 @@ const ClientDemandeDetails = () => {
     useEffect(() => {
         const userStr = localStorage.getItem('user');
         if (!userStr) {
-            navigate('/login');
+            void navigate('/login');
             return;
         }
 

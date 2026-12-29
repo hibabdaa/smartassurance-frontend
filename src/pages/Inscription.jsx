@@ -24,7 +24,7 @@ const Inscription = () => {
         try {
             await axios.post('http://localhost:8080/api/auth/register', formData);
             alert("Compte créé avec succès ! Vous pouvez maintenant vous connecter.");
-            navigate('/login');
+            await navigate('/login');
         } catch (err) {
             setError(err.response?.data || "Erreur lors de l'inscription.");
         }
@@ -99,26 +99,27 @@ const Inscription = () => {
                     {/* Grid pour les 2 premiers champs */}
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                         <div>
-                            <label style={labelStyle}>Nom d'utilisateur *</label>
-                            <input type="text" name="username" required onChange={handleChange} style={inputStyle} />
+                            <label htmlFor="inscription-username" style={labelStyle}>Nom d'utilisateur *</label>
+                            <input id="inscription-username" type="text" name="username" required onChange={handleChange} style={inputStyle} />
                         </div>
                         <div>
-                            <label style={labelStyle}>Mot de passe *</label>
-                            <input type="password" name="password" required onChange={handleChange} style={inputStyle} />
+                            <label htmlFor="inscription-password" style={labelStyle}>Mot de passe *</label>
+                            <input id="inscription-password" type="password" name="password" required onChange={handleChange} style={inputStyle} />
                         </div>
                     </div>
 
                     <div>
-                        <label style={labelStyle}>Type de compte *</label>
-                        <select name="type" onChange={handleChange} style={inputStyle}>
+                        <label htmlFor="inscription-type" style={labelStyle}>Type de compte *</label>
+                        <select id="inscription-type" name="type" onChange={handleChange} style={inputStyle}>
                             <option value="PHYSIQUE" style={{color: 'black'}}>Personne Physique</option>
                             <option value="SOCIETE" style={{color: 'black'}}>Société / Entreprise</option>
                         </select>
                     </div>
 
                     <div>
-                        <label style={labelStyle}>{formData.type === 'SOCIETE' ? "Raison sociale *" : "Nom complet *"}</label>
+                        <label htmlFor="inscription-nom" style={labelStyle}>{formData.type === 'SOCIETE' ? "Raison sociale *" : "Nom complet *"}</label>
                         <input
+                            id="inscription-nom"
                             type="text"
                             name="nom"
                             placeholder={formData.type === 'SOCIETE' ? "Ex: SARL Tech" : "Ex: Ahmed Alami"}
@@ -130,12 +131,12 @@ const Inscription = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                         <div>
-                            <label style={labelStyle}>Email *</label>
-                            <input type="email" name="email" required onChange={handleChange} style={inputStyle} />
+                            <label htmlFor="inscription-email" style={labelStyle}>Email *</label>
+                            <input id="inscription-email" type="email" name="email" required onChange={handleChange} style={inputStyle} />
                         </div>
                         <div>
-                            <label style={labelStyle}>Téléphone</label>
-                            <input type="text" name="telephone" onChange={handleChange} style={inputStyle} />
+                            <label htmlFor="inscription-telephone" style={labelStyle}>Téléphone</label>
+                            <input id="inscription-telephone" type="text" name="telephone" onChange={handleChange} style={inputStyle} />
                         </div>
                     </div>
 
