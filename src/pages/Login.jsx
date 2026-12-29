@@ -13,7 +13,8 @@ const Login = () => {
         setError('');
 
         try {
-            const response = await axios.post('/api/auth/login', {
+            // ⬇️ URL locale pour tester avec IntelliJ
+            const response = await axios.post('http://localhost:8080/api/auth/login', {
                 username,
                 password,
             });
@@ -42,24 +43,25 @@ const Login = () => {
             position: 'relative',
             overflow: 'hidden'
         }}>
+
             <div style={{ position: 'absolute', top: '10%', left: '10%', width: '300px', height: '300px', background: '#3b82f6', borderRadius: '50%', filter: 'blur(100px)', opacity: 0.5 }}></div>
             <div style={{ position: 'absolute', bottom: '10%', right: '10%', width: '400px', height: '400px', background: '#8b5cf6', borderRadius: '50%', filter: 'blur(120px)', opacity: 0.4 }}></div>
 
             <div style={{
                 display: 'flex',
-                flexWrap: 'wrap',
                 width: '100%',
                 maxWidth: '1100px',
                 margin: 'auto',
                 zIndex: 1,
-                padding: 'clamp(1rem, 4vw, 2rem)',
+                padding: '2rem',
                 alignItems: 'center',
-                gap: 'clamp(1rem, 4vw, 4rem)'
+                gap: '4rem'
             }}>
-                <div style={{ flex: 1, display: 'none', flexDirection: 'column', color: 'white', minWidth: '280px' }} className="desktop-branding">
+
+                <div style={{ flex: 1, display: 'none', flexDirection: 'column', color: 'white' }} className="desktop-branding">
                     <img src="/images/SmartAssurance Logo long.png" alt="Logo" style={{ width: '100%', maxWidth: '400px', marginBottom: '2rem', filter: 'brightness(0) invert(1)' }} />
-                    <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', lineHeight: 1.1, marginBottom: '1.5rem', color: 'white' }}>
-                        Protégez ce qui <br />
+                    <h1 style={{ fontSize: '3rem', lineHeight: 1.1, marginBottom: '1.5rem', color: 'white' }}>
+                        Protégez ce qui <br/>
                         <span style={{ color: '#60a5fa' }}>compte le plus.</span>
                     </h1>
                     <p style={{ fontSize: '1.2rem', color: '#94a3b8', maxWidth: '400px' }}>
@@ -67,20 +69,20 @@ const Login = () => {
                     </p>
                 </div>
 
-                <div style={{ flex: 1, display: 'flex', justifyContent: 'center', minWidth: '280px' }}>
+                <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
                     <div style={{
                         background: 'rgba(255, 255, 255, 0.05)',
                         backdropFilter: 'blur(20px)',
                         WebkitBackdropFilter: 'blur(20px)',
                         border: '1px solid rgba(255, 255, 255, 0.1)',
-                        padding: 'clamp(1.5rem, 5vw, 3rem)',
+                        padding: '3rem',
                         borderRadius: '24px',
                         width: '100%',
                         maxWidth: '450px',
                         boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)'
                     }}>
-                        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-                            <h2 style={{ fontSize: 'clamp(1.5rem, 5vw, 2rem)', color: 'white', marginBottom: '0.5rem' }}>Connexion</h2>
+                        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+                            <h2 style={{ fontSize: '2rem', color: 'white', marginBottom: '0.5rem' }}>Connexion</h2>
                             <p style={{ color: '#94a3b8' }}>Accédez à votre espace sécurisé</p>
                         </div>
 
@@ -90,7 +92,7 @@ const Login = () => {
                             </div>
                         )}
 
-                        <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                        <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                             <div>
                                 <label htmlFor="login-username" style={{ display: 'block', color: '#cbd5e1', marginBottom: '0.5rem', fontSize: '0.9rem', fontWeight: 500 }}>Nom d'utilisateur</label>
                                 <input
@@ -139,7 +141,7 @@ const Login = () => {
                             <button
                                 type="submit"
                                 style={{
-                                    marginTop: '0.5rem',
+                                    marginTop: '1rem',
                                     padding: '1rem',
                                     background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
                                     color: 'white',
@@ -151,12 +153,14 @@ const Login = () => {
                                     boxShadow: '0 4px 15px rgba(59, 130, 246, 0.4)',
                                     transition: 'transform 0.2s'
                                 }}
+                                onMouseOver={(e) => e.target.style.transform = 'translateY(-2px)'}
+                                onMouseOut={(e) => e.target.style.transform = 'translateY(0)'}
                             >
                                 Se connecter
                             </button>
                         </form>
 
-                        <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+                        <div style={{ textAlign: 'center', marginTop: '2rem' }}>
                             <p style={{ color: '#94a3b8', fontSize: '0.9rem' }}>
                                 Pas encore de compte ? <Link to="/register" style={{ color: '#60a5fa', fontWeight: 'bold', textDecoration: 'none' }}>S'inscrire</Link>
                             </p>
@@ -165,8 +169,7 @@ const Login = () => {
                 </div>
             </div>
 
-            <style dangerouslySetInnerHTML={{
-                __html: `
+            <style dangerouslySetInnerHTML={{__html: `
         @keyframes gradientBG {
           0% { background-position: 0% 50%; }
           50% { background-position: 100% 50%; }
