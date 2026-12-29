@@ -1,28 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-    /* Charte Graphique Claire (Light Mode Corporate) */
-    --primary: #0f172a;       /* Bleu très foncé (Navy) pour les titres */
+    --primary: #0f172a;
     --primary-light: #1e293b;
-    --accent: #3b82f6;        /* Bleu vif pour les boutons */
+    --accent: #3b82f6;
     --accent-hover: #2563eb;
-
     --success: #10b981;
     --danger: #ef4444;
     --warning: #f59e0b;
-
-    --bg-main: #f8fafc;       /* Fond de page (Gris très clair) */
-    --bg-card: #ffffff;       /* Fond des cartes (Blanc pur) */
-
-    --text-main: #0f172a;     /* Texte principal (Foncé) */
-    --text-muted: #64748b;    /* Texte secondaire (Gris) */
-
-    --border: #e2e8f0;        /* Bordures grises claires */
-
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-
     --radius-md: 0.5rem;
     --radius-lg: 1rem;
 }
@@ -41,18 +34,15 @@ body {
     min-height: 100vh;
 }
 
-/* Typographie */
 h1, h2, h3, h4 { color: var(--primary); font-weight: 700; }
 a { text-decoration: none; color: var(--accent); }
 
-/* Conteneur Standard */
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 2rem;
 }
 
-/* Cartes (Design moderne fond blanc) */
 .card {
     background: var(--bg-card);
     border-radius: var(--radius-lg);
@@ -66,7 +56,6 @@ a { text-decoration: none; color: var(--accent); }
     box-shadow: var(--shadow-lg);
 }
 
-/* Boutons */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -88,7 +77,6 @@ a { text-decoration: none; color: var(--accent); }
 .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
 .btn-outline:hover { background: #f1f5f9; border-color: var(--accent); color: var(--accent); }
 
-/* Tableaux Modernes */
 .table-container {
     background: var(--bg-card);
     border-radius: var(--radius-lg);
@@ -114,7 +102,6 @@ a { text-decoration: none; color: var(--accent); }
 .table tr:last-child td { border-bottom: none; }
 .table tbody tr:hover { background-color: #f8fafc; }
 
-/* Badges */
 .badge {
     padding: 0.25rem 0.75rem;
     border-radius: 9999px;
@@ -127,7 +114,6 @@ a { text-decoration: none; color: var(--accent); }
 .bg-danger { background-color: #fee2e2; color: #991b1b; }
 .bg-warning { background-color: #fef3c7; color: #92400e; }
 
-/* Formulaires */
 .form-group { margin-bottom: 1.5rem; }
 .form-label { display: block; font-weight: 500; margin-bottom: 0.5rem; color: var(--text-main); font-size: 0.9rem; }
 .form-control {
@@ -147,7 +133,6 @@ a { text-decoration: none; color: var(--accent); }
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
-/* Animations */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
@@ -160,19 +145,16 @@ a { text-decoration: none; color: var(--accent); }
         overflow-x: hidden;
     }
 
-    /* Conteneur global */
     .container {
         padding: 1rem !important;
         max-width: 100% !important;
     }
 
-    /* Cartes */
     .card {
         padding: 1.25rem !important;
         border-radius: 0.75rem !important;
     }
 
-    /* Tableaux : scroll horizontal au lieu de déborder */
     .table-container {
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
@@ -185,31 +167,93 @@ a { text-decoration: none; color: var(--accent); }
         font-size: 0.85rem;
     }
 
-    /* Boutons : plus faciles à taper */
     .btn {
         padding: 0.75rem 1rem !important;
         width: 100%;
     }
 
-    /* Champs de formulaire : évite le zoom automatique sur iPhone */
     .form-control,
     input, select, textarea {
         font-size: 16px !important;
     }
 
-    /* Titres */
     h1 { font-size: 1.5rem !important; }
     h2 { font-size: 1.25rem !important; }
     h3 { font-size: 1.1rem !important; }
 
-    /* Layouts en ligne qui passent en colonne sur mobile */
     .row, .flex-row {
         flex-direction: column !important;
         gap: 1rem !important;
     }
 }
 
-/* Très petits écrans */
+/* ===== FORCE MOBILE (navbar + composants) ===== */
+@media screen and (max-width: 768px) {
+    nav {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        height: auto !important;
+        padding: 0.75rem !important;
+        gap: 0.5rem !important;
+    }
+    nav > a {
+        justify-content: center !important;
+        font-size: 1.2rem !important;
+    }
+    nav > div {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.5rem !important;
+        width: 100% !important;
+    }
+    nav > div > a,
+    nav > div > button {
+        width: 100% !important;
+        text-align: center !important;
+        padding: 0.6rem !important;
+        font-size: 0.95rem !important;
+    }
+    nav > div > div {
+        flex-direction: column !important;
+        border-left: none !important;
+        padding-left: 0 !important;
+        gap: 0.5rem !important;
+        width: 100% !important;
+    }
+
+    .container, main > div {
+        padding: 1rem !important;
+    }
+
+    h1 { font-size: 1.6rem !important; }
+    h2 { font-size: 1.3rem !important; }
+    h3 { font-size: 1.1rem !important; }
+
+    .btn, a.btn {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .form-grid,
+    [style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    input, select, textarea, .form-control {
+        width: 100% !important;
+        font-size: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    .table-container { overflow-x: auto !important; }
+    .table { min-width: 600px; }
+}
+
 @media screen and (max-width: 480px) {
     .container { padding: 0.75rem !important; }
     .card { padding: 1rem !important; }
