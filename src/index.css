@@ -153,3 +153,65 @@ a { text-decoration: none; color: var(--accent); }
     to { opacity: 1; transform: translateY(0); }
 }
 .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+
+/* ===== ADAPTATION MOBILE ===== */
+@media screen and (max-width: 768px) {
+    body, html {
+        overflow-x: hidden;
+    }
+
+    /* Conteneur global */
+    .container {
+        padding: 1rem !important;
+        max-width: 100% !important;
+    }
+
+    /* Cartes */
+    .card {
+        padding: 1.25rem !important;
+        border-radius: 0.75rem !important;
+    }
+
+    /* Tableaux : scroll horizontal au lieu de déborder */
+    .table-container {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    .table {
+        min-width: 640px;
+    }
+    .table th, .table td {
+        padding: 0.6rem 0.5rem !important;
+        font-size: 0.85rem;
+    }
+
+    /* Boutons : plus faciles à taper */
+    .btn {
+        padding: 0.75rem 1rem !important;
+        width: 100%;
+    }
+
+    /* Champs de formulaire : évite le zoom automatique sur iPhone */
+    .form-control,
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+
+    /* Titres */
+    h1 { font-size: 1.5rem !important; }
+    h2 { font-size: 1.25rem !important; }
+    h3 { font-size: 1.1rem !important; }
+
+    /* Layouts en ligne qui passent en colonne sur mobile */
+    .row, .flex-row {
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+}
+
+/* Très petits écrans */
+@media screen and (max-width: 480px) {
+    .container { padding: 0.75rem !important; }
+    .card { padding: 1rem !important; }
+    h1 { font-size: 1.3rem !important; }
+}
