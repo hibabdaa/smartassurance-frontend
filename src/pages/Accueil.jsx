@@ -23,12 +23,11 @@ const Accueil = () => {
 
     return (
         <div className="animate-fade-in">
-            {/* Bannière principale (Hero Section) avec effet verre */}
             <div style={{
                 background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 58, 138, 0.8) 100%)',
                 backdropFilter: 'blur(10px)',
                 color: 'white',
-                padding: '120px 20px',
+                padding: 'clamp(60px, 12vw, 120px) 20px',
                 textAlign: 'center',
                 borderRadius: '0 0 50px 50px',
                 boxShadow: 'var(--shadow-lg)',
@@ -38,30 +37,28 @@ const Accueil = () => {
                     <img
                         src="/images/SmartAssurance Logo long.png"
                         alt="SmartAssurance"
-                        style={{ height: '120px', width: 'auto', filter: 'brightness(0) invert(1)' }}
+                        style={{ height: 'clamp(70px, 15vw, 120px)', width: 'auto', maxWidth: '90%', filter: 'brightness(0) invert(1)' }}
                     />
                 </div>
-                <h1 style={{ fontSize: '3.5rem', marginBottom: '1.5rem', color: 'white', lineHeight: 1.2 }}>
+                <h1 style={{ fontSize: 'clamp(1.8rem, 6vw, 3.5rem)', marginBottom: '1.5rem', color: 'white', lineHeight: 1.2 }}>
                     L'assurance intelligente,<br />
                     <span style={{ color: 'var(--accent)' }}>au service de votre sérénité.</span>
                 </h1>
-                <p style={{ fontSize: '1.2rem', marginBottom: '2.5rem', maxWidth: '600px', margin: '0 auto', color: '#cbd5e1' }}>
+                <p style={{ fontSize: 'clamp(1rem, 3vw, 1.2rem)', marginBottom: '2.5rem', maxWidth: '600px', margin: '0 auto', color: '#cbd5e1' }}>
                     La plateforme intelligente de gestion des demandes de remboursement avec détection automatique de fraude.
                 </p>
 
-                <Link to={lienDestination} className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.1rem' }}>
+                <Link to={lienDestination} className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: 'clamp(1rem, 3vw, 1.1rem)', maxWidth: '100%' }}>
                     {texteBouton}
                 </Link>
             </div>
 
-            {/* Section des fonctionnalités */}
-            <div className="container" style={{ padding: '80px 20px' }}>
-                <h2 style={{ textAlign: 'center', marginBottom: '3rem', fontSize: '2rem', color: 'var(--text-main)' }}>
+            <div className="container" style={{ padding: 'clamp(40px, 8vw, 80px) 20px' }}>
+                <h2 style={{ textAlign: 'center', marginBottom: '3rem', fontSize: 'clamp(1.5rem, 4vw, 2rem)', color: 'var(--text-main)' }}>
                     Pourquoi choisir SmartAssurance ?
                 </h2>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
-                    {/* Carte 1 */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
                     <div className="card" style={{ textAlign: 'center', padding: '2rem' }}>
                         <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>⚡</div>
                         <h3 style={{ marginBottom: '0.75rem', fontSize: '1.25rem' }}>Traitement Rapide</h3>
@@ -70,7 +67,6 @@ const Accueil = () => {
                         </p>
                     </div>
 
-                    {/* Carte 2 */}
                     <div className="card" style={{ textAlign: 'center', padding: '2rem' }}>
                         <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🧠</div>
                         <h3 style={{ marginBottom: '0.75rem', fontSize: '1.25rem' }}>Analyse Intelligente</h3>
@@ -79,7 +75,6 @@ const Accueil = () => {
                         </p>
                     </div>
 
-                    {/* Carte 3 */}
                     <div className="card" style={{ textAlign: 'center', padding: '2rem' }}>
                         <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🔒</div>
                         <h3 style={{ marginBottom: '0.75rem', fontSize: '1.25rem' }}>Sécurité Maximale</h3>

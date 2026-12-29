@@ -22,7 +22,7 @@ const Inscription = () => {
         e.preventDefault();
         setError('');
         try {
-            await axios.post('http://localhost:8080/api/auth/register', formData);
+            await axios.post('/api/auth/register', formData);
             alert("Compte créé avec succès ! Vous pouvez maintenant vous connecter.");
             await navigate('/login');
         } catch (err) {
@@ -62,29 +62,25 @@ const Inscription = () => {
             alignItems: 'center',
             justifyContent: 'center'
         }}>
-
-            {/* Halos lumineux */}
             <div style={{ position: 'absolute', top: '5%', right: '15%', width: '300px', height: '300px', background: '#3b82f6', borderRadius: '50%', filter: 'blur(100px)', opacity: 0.4 }}></div>
             <div style={{ position: 'absolute', bottom: '5%', left: '15%', width: '300px', height: '300px', background: '#8b5cf6', borderRadius: '50%', filter: 'blur(100px)', opacity: 0.3 }}></div>
 
-            {/* Carte Glassmorphism */}
             <div style={{
                 background: 'rgba(255, 255, 255, 0.05)',
                 backdropFilter: 'blur(20px)',
                 WebkitBackdropFilter: 'blur(20px)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
-                padding: '2.5rem',
+                padding: 'clamp(1.5rem, 5vw, 2.5rem)',
                 borderRadius: '24px',
                 width: '100%',
                 maxWidth: '550px',
                 boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
                 zIndex: 1,
-                margin: '2rem'
+                margin: 'clamp(1rem, 4vw, 2rem)'
             }}>
-                {/* Logo centré */}
                 <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-                    <img src="/images/SmartAssurance Logo long.png" alt="Logo" style={{ height: '60px', filter: 'brightness(0) invert(1)', marginBottom: '1rem' }} />
-                    <h2 style={{ fontSize: '1.8rem', color: 'white', marginBottom: '0.5rem' }}>Créer un compte</h2>
+                    <img src="/images/SmartAssurance Logo long.png" alt="Logo" style={{ height: '60px', maxWidth: '90%', filter: 'brightness(0) invert(1)', marginBottom: '1rem' }} />
+                    <h2 style={{ fontSize: 'clamp(1.5rem, 5vw, 1.8rem)', color: 'white', marginBottom: '0.5rem' }}>Créer un compte</h2>
                     <p style={{ color: '#94a3b8' }}>Rejoignez-nous en quelques secondes</p>
                 </div>
 
@@ -95,9 +91,7 @@ const Inscription = () => {
                 )}
 
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-
-                    {/* Grid pour les 2 premiers champs */}
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
                         <div>
                             <label htmlFor="inscription-username" style={labelStyle}>Nom d'utilisateur *</label>
                             <input id="inscription-username" type="text" name="username" required onChange={handleChange} style={inputStyle} />
@@ -111,8 +105,8 @@ const Inscription = () => {
                     <div>
                         <label htmlFor="inscription-type" style={labelStyle}>Type de compte *</label>
                         <select id="inscription-type" name="type" onChange={handleChange} style={inputStyle}>
-                            <option value="PHYSIQUE" style={{color: 'black'}}>Personne Physique</option>
-                            <option value="SOCIETE" style={{color: 'black'}}>Société / Entreprise</option>
+                            <option value="PHYSIQUE" style={{ color: 'black' }}>Personne Physique</option>
+                            <option value="SOCIETE" style={{ color: 'black' }}>Société / Entreprise</option>
                         </select>
                     </div>
 
@@ -129,7 +123,7 @@ const Inscription = () => {
                         />
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
                         <div>
                             <label htmlFor="inscription-email" style={labelStyle}>Email *</label>
                             <input id="inscription-email" type="email" name="email" required onChange={handleChange} style={inputStyle} />
@@ -141,7 +135,7 @@ const Inscription = () => {
                     </div>
 
                     <button type="submit" style={{
-                        marginTop: '1.5rem',
+                        marginTop: '1rem',
                         padding: '1rem',
                         background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                         color: 'white',
@@ -152,10 +146,7 @@ const Inscription = () => {
                         cursor: 'pointer',
                         boxShadow: '0 4px 15px rgba(16, 185, 129, 0.4)',
                         transition: 'transform 0.2s'
-                    }}
-                            onMouseOver={(e) => e.target.style.transform = 'translateY(-2px)'}
-                            onMouseOut={(e) => e.target.style.transform = 'translateY(0)'}
-                    >
+                    }}>
                         S'inscrire
                     </button>
                 </form>
@@ -167,8 +158,8 @@ const Inscription = () => {
                 </div>
             </div>
 
-            {/* Animation CSS */}
-            <style dangerouslySetInnerHTML={{__html: `
+            <style dangerouslySetInnerHTML={{
+                __html: `
                 @keyframes gradientBG {
                     0% { background-position: 0% 50%; }
                     50% { background-position: 100% 50%; }
