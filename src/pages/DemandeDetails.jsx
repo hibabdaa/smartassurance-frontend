@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { BASE_URL } from '../api';
 import Toast from '../components/Toast'; // Import du composant
 
 const DemandeDetails = () => {
@@ -11,7 +12,7 @@ const DemandeDetails = () => {
     const [toast, setToast] = useState(null);
 
     useEffect(() => {
-        axios.get(`/api/demandes/${id}`)
+        axios.get(`${BASE_URL}/api/demandes/${id}`)
             .then(res => {
                 setDemande(res.data);
                 setLoading(false);

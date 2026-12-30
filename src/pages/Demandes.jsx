@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { BASE_URL } from '../api';
 import { Link, useNavigate } from 'react-router-dom';
 import Toast from '../components/Toast';
 import ConfirmModal from '../components/ConfirmModal';
@@ -13,7 +14,7 @@ const Demandes = () => {
 
     const fetchDemandes = async () => {
         try {
-            const response = await axios.get('/api/demandes');
+            const response = await axios.get(`${BASE_URL}/api/demandes`);
             setDemandes(response.data);
         } catch (err) {
             console.error(err);
@@ -43,7 +44,7 @@ const Demandes = () => {
         setConfirmData(null); // On ferme la modale
 
         try {
-            await axios.put(`/api/demandes/${id}/${action}`);
+            await axios.put(`${BASE_URL}/api/demandes/${id}/${action}`);
             setToast({ message: `Demande ${action === 'valider' ? 'validée' : 'rejetée'} avec succès`, type: 'success' });
             await fetchDemandes();
         } catch (err) {

@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
+import { BASE_URL } from '../api';
 import * as XLSX from 'xlsx';
 import Toast from '../components/Toast';
 import ConfirmModal from '../components/ConfirmModal';
 
-const API_URL = '/api/factures';
-const CLIENTS_URL = '/api/clients';
+const API_URL = `${BASE_URL}/api/factures`;
+const CLIENTS_URL = `${BASE_URL}/api/clients`;
 
 const ACTION_LABELS = {
     emettre: 'émise',

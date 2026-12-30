@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { BASE_URL } from '../api';
 import { useNavigate, Link } from 'react-router-dom';
 
 const Login = () => {
@@ -14,7 +15,7 @@ const Login = () => {
 
         try {
             // ⬇️ URL locale pour tester avec IntelliJ
-            const response = await axios.post('/api/auth/login', {
+            const response = await axios.post(`${BASE_URL}/api/auth/login`, {
                 username,
                 password,
             });

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { BASE_URL } from '../api';
 import { useNavigate, Link } from 'react-router-dom';
 
 const Inscription = () => {
@@ -22,7 +23,7 @@ const Inscription = () => {
         e.preventDefault();
         setError('');
         try {
-            await axios.post('/api/auth/register', formData);
+            await axios.post(`${BASE_URL}/api/auth/register`, formData);
             alert("Compte créé avec succès ! Vous pouvez maintenant vous connecter.");
             await navigate('/login');
         } catch (err) {

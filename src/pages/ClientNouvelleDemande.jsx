@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { BASE_URL } from '../api';
 import { useNavigate } from 'react-router-dom';
 import Toast from '../components/Toast';
 
@@ -38,7 +39,7 @@ const ClientNouvelleDemande = () => {
 
         setLoading(true);
         try {
-            const url = `/api/demandes?username=${encodeURIComponent(user.username)}`;
+            const url = `${BASE_URL}/api/demandes?username=${encodeURIComponent(user.username)}`;
             await axios.post(url, formData);
 
             setToast({ message: "Demande soumise avec succès !", type: 'success' });

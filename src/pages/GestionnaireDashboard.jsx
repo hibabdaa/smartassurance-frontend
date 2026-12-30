@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { BASE_URL } from '../api';
 import { Link } from 'react-router-dom';
 
 const GestionnaireDashboard = () => {
@@ -7,7 +8,7 @@ const GestionnaireDashboard = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        axios.get('/api/demandes')
+        axios.get(`${BASE_URL}/api/demandes`)
             .then(res => {
                 setDemandes(res.data);
                 setLoading(false);

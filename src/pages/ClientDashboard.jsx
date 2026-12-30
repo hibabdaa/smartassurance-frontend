@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { BASE_URL } from '../api';
 import { Link, useNavigate } from 'react-router-dom';
 
 const ClientDashboard = () => {
@@ -19,7 +20,7 @@ const ClientDashboard = () => {
 
     useEffect(() => {
         if (user && user.username) {
-            axios.get(`/api/demandes/mes-demandes?username=${encodeURIComponent(user.username)}`)
+            axios.get(`${BASE_URL}/api/demandes/mes-demandes?username=${encodeURIComponent(user.username)}`)
                 .then((res) => {
                     setMesDemandes(res.data);
                     setLoading(false);

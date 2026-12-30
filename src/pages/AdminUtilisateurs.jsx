@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { BASE_URL } from '../api';
 import Toast from '../components/Toast';
 import ConfirmModal from '../components/ConfirmModal';
 
@@ -15,7 +16,7 @@ const AdminUtilisateurs = () => {
 
     const fetchUsers = async () => {
         try {
-            const response = await axios.get('/api/auth/utilisateurs');
+            const response = await axios.get(`${BASE_URL}/api/auth/utilisateurs`);
             setUtilisateurs(response.data);
         } catch (err) {
             console.error(err);
@@ -50,7 +51,7 @@ const AdminUtilisateurs = () => {
         setConfirmData(null);
 
         try {
-            await axios.delete(`/api/auth/utilisateurs/${id}`);
+            await axios.delete(`${BASE_URL}/api/auth/utilisateurs/${id}`);
             setToast({ message: "Utilisateur désactivé avec succès.", type: 'success' });
             await fetchUsers();
         } catch (err) {
@@ -73,13 +74,13 @@ const AdminUtilisateurs = () => {
 
         try {
             if (editId) {
-                await axios.put(`/api/auth/utilisateurs/${editId}`, dataToSend);
+                await axios.put(`${BASE_URL}/api/auth/utilisateurs/${editId}`, dataToSend);
                 setToast({ message: "Utilisateur modifié avec succès !", type: 'success' });
             } else {
                 if (formData.role === 'CLIENT') {
                     dataToSend.nom = formData.nom;
                 }
-                await axios.post('/api/auth/utilisateurs', dataToSend);
+                await axios.post(`${BASE_URL}/api/auth/utilisateurs`, dataToSend);
                 setToast({ message: "Utilisateur créé avec succès !", type: 'success' });
             }
             setShowForm(false);
