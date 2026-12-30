@@ -11,7 +11,7 @@ const DemandeDetails = () => {
     const [toast, setToast] = useState(null);
 
     useEffect(() => {
-        axios.get(`https://smartassurance-backend-production-6c136e95.up.railway.app/api/demandes/${id}`)
+        axios.get(`/api/demandes/${id}`)
             .then(res => {
                 setDemande(res.data);
                 setLoading(false);

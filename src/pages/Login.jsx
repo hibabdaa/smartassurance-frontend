@@ -14,7 +14,7 @@ const Login = () => {
 
         try {
             // ⬇️ URL locale pour tester avec IntelliJ
-            const response = await axios.post('https://smartassurance-backend-production-6c136e95.up.railway.app/api/auth/login', {
+            const response = await axios.post('/api/auth/login', {
                 username,
                 password,
             });

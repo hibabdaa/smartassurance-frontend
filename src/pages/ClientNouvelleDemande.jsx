@@ -38,7 +38,7 @@ const ClientNouvelleDemande = () => {
 
         setLoading(true);
         try {
-            const url = `https://smartassurance-backend-production-6c136e95.up.railway.app/api/demandes?username=${encodeURIComponent(user.username)}`;
+            const url = `/api/demandes?username=${encodeURIComponent(user.username)}`;
             await axios.post(url, formData);
 
             setToast({ message: "Demande soumise avec succès !", type: 'success' });

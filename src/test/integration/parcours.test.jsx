@@ -26,7 +26,7 @@ const demarrerBackend = () => {
     factures = [];
     demandes = [];
     axios.get.mockImplementation(async (url) => {
-        const { pathname } = new URL(url);
+        const { pathname } = new URL(url, 'http://localhost');
         if (pathname === '/api/clients') return { data: CLIENTS };
         if (pathname === '/api/factures') return { data: structuredClone(factures) };
         if (pathname === '/api/demandes' || pathname === '/api/demandes/mes-demandes') {
@@ -35,7 +35,7 @@ const demarrerBackend = () => {
         throw new Error(`GET non prévu : ${url}`);
     });
     axios.post.mockImplementation(async (url, body) => {
-        const { pathname } = new URL(url);
+        const { pathname } = new URL(url, 'http://localhost');
         if (pathname === '/api/auth/login') {
             const role = COMPTES[body.username];
             if (!role || body.password !== 'secret') throw erreurHttp('Mot de passe incorrect');
@@ -56,7 +56,7 @@ const demarrerBackend = () => {
         throw new Error(`POST non prévu : ${url}`);
     });
     axios.patch.mockImplementation(async (url) => {
-        const [, id, action] = new URL(url).pathname.match(/^\/api\/factures\/(\d+)\/(\w+)$/);
+        const [, id, action] = new URL(url, 'http://localhost').pathname.match(/^\/api\/factures\/(\d+)\/(\w+)$/);
         factures.find((f) => f.id === Number(id)).statut = TRANSITIONS[action];
         return { data: {} };
     });

@@ -22,7 +22,7 @@ const NouvelleDemande = () => {
     });
 
     useEffect(() => {
-        axios.get('https://smartassurance-backend-production-6c136e95.up.railway.app/api/clients')
+        axios.get('/api/clients')
             .then(res => setClients(res.data))
             .catch(err => setToast({ message: "Erreur chargement clients", type: 'error' }));
     }, []);
@@ -34,7 +34,7 @@ const NouvelleDemande = () => {
         setLoading(true);
 
         try {
-            const url = `https://smartassurance-backend-production-6c136e95.up.railway.app/api/demandes?username=${encodeURIComponent(user.username)}`;
+            const url = `/api/demandes?username=${encodeURIComponent(user.username)}`;
             await axios.post(url, {
                 ...formData,
                 clientId: Number.parseInt(formData.clientId, 10)

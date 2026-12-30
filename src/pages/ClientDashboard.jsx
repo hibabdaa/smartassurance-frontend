@@ -19,7 +19,7 @@ const ClientDashboard = () => {
 
     useEffect(() => {
         if (user && user.username) {
-            axios.get(`https://smartassurance-backend-production-6c136e95.up.railway.app/api/demandes/mes-demandes?username=${encodeURIComponent(user.username)}`)
+            axios.get(`/api/demandes/mes-demandes?username=${encodeURIComponent(user.username)}`)
                 .then((res) => {
                     setMesDemandes(res.data);
                     setLoading(false);

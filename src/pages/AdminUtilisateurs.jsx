@@ -15,7 +15,7 @@ const AdminUtilisateurs = () => {
 
     const fetchUsers = async () => {
         try {
-            const response = await axios.get('https://smartassurance-backend-production-6c136e95.up.railway.app/api/auth/utilisateurs');
+            const response = await axios.get('/api/auth/utilisateurs');
             setUtilisateurs(response.data);
         } catch (err) {
             console.error(err);
@@ -50,7 +50,7 @@ const AdminUtilisateurs = () => {
         setConfirmData(null);
 
         try {
-            await axios.delete(`https://smartassurance-backend-production-6c136e95.up.railway.app/api/auth/utilisateurs/${id}`);
+            await axios.delete(`/api/auth/utilisateurs/${id}`);
             setToast({ message: "Utilisateur désactivé avec succès.", type: 'success' });
             await fetchUsers();
         } catch (err) {
@@ -73,13 +73,13 @@ const AdminUtilisateurs = () => {
 
         try {
             if (editId) {
-                await axios.put(`https://smartassurance-backend-production-6c136e95.up.railway.app/api/auth/utilisateurs/${editId}`, dataToSend);
+                await axios.put(`/api/auth/utilisateurs/${editId}`, dataToSend);
                 setToast({ message: "Utilisateur modifié avec succès !", type: 'success' });
             } else {
                 if (formData.role === 'CLIENT') {
                     dataToSend.nom = formData.nom;
                 }
-                await axios.post('https://smartassurance-backend-production-6c136e95.up.railway.app/api/auth/utilisateurs', dataToSend);
+                await axios.post('/api/auth/utilisateurs', dataToSend);
                 setToast({ message: "Utilisateur créé avec succès !", type: 'success' });
             }
             setShowForm(false);

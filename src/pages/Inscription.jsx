@@ -22,7 +22,7 @@ const Inscription = () => {
         e.preventDefault();
         setError('');
         try {
-            await axios.post('https://smartassurance-backend-production-6c136e95.up.railway.app/api/auth/register', formData);
+            await axios.post('/api/auth/register', formData);
             alert("Compte créé avec succès ! Vous pouvez maintenant vous connecter.");
             await navigate('/login');
         } catch (err) {
