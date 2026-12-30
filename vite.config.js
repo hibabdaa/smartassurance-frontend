@@ -7,7 +7,8 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://smartassurance-backend-production-6c136e95.up.railway.app',
+        // Backend local par défaut ; BACKEND_URL permet de viser Railway
+        target: process.env.BACKEND_URL || 'http://localhost:8080',
         changeOrigin: true,
       },
     },
