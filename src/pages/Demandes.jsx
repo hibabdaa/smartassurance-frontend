@@ -13,7 +13,7 @@ const Demandes = () => {
 
     const fetchDemandes = async () => {
         try {
-            const response = await axios.get('http://localhost:8080/api/demandes');
+            const response = await axios.get('https://smartassurance-backend-production-6c136e95.up.railway.app/api/demandes');
             setDemandes(response.data);
         } catch (err) {
             console.error(err);
@@ -43,7 +43,7 @@ const Demandes = () => {
         setConfirmData(null); // On ferme la modale
 
         try {
-            await axios.put(`http://localhost:8080/api/demandes/${id}/${action}`);
+            await axios.put(`https://smartassurance-backend-production-6c136e95.up.railway.app/api/demandes/${id}/${action}`);
             setToast({ message: `Demande ${action === 'valider' ? 'validée' : 'rejetée'} avec succès`, type: 'success' });
             await fetchDemandes();
         } catch (err) {

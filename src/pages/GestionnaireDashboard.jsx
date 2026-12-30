@@ -7,7 +7,7 @@ const GestionnaireDashboard = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        axios.get('http://localhost:8080/api/demandes')
+        axios.get('https://smartassurance-backend-production-6c136e95.up.railway.app/api/demandes')
             .then(res => {
                 setDemandes(res.data);
                 setLoading(false);

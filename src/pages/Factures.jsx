@@ -4,8 +4,8 @@ import * as XLSX from 'xlsx';
 import Toast from '../components/Toast';
 import ConfirmModal from '../components/ConfirmModal';
 
-const API_URL = 'http://localhost:8080/api/factures';
-const CLIENTS_URL = 'http://localhost:8080/api/clients';
+const API_URL = 'https://smartassurance-backend-production-6c136e95.up.railway.app/api/factures';
+const CLIENTS_URL = 'https://smartassurance-backend-production-6c136e95.up.railway.app/api/clients';
 
 const ACTION_LABELS = {
     emettre: 'émise',

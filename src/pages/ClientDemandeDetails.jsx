@@ -17,7 +17,7 @@ const ClientDemandeDetails = () => {
             return;
         }
 
-        axios.get(`http://localhost:8080/api/demandes/${id}`)
+        axios.get(`https://smartassurance-backend-production-6c136e95.up.railway.app/api/demandes/${id}`)
             .then(res => {
                 setDemande(res.data);
                 setLoading(false);
